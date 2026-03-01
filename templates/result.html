@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результат — Калькулятор енергоспоживання</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a2332;
+            --accent: #10b981;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-value { color: var(--accent); font-weight: 600; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-decoration: none;
+        }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Результат розрахунку</h1>
+        <p class="subtitle">Енергоспоживання та вартість</p>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: var(--accent);">Вхідні дані</h3>
+            <div class="result-row">
+                <span>Потужність</span>
+                <span>{{.Input.PowerW}} Вт</span>
+            </div>
+            <div class="result-row">
+                <span>Годин на добу</span>
+                <span>{{.Input.HoursPerDay}}</span>
+            </div>
+            <div class="result-row">
+                <span>Днів на місяць</span>
+                <span>{{.Input.DaysPerMonth}}</span>
+            </div>
+            <div class="result-row">
+                <span>Тариф</span>
+                <span>{{.Input.Tariff}} грн/кВт·год</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: var(--accent);">Результати</h3>
+            <div class="result-row">
+                <span>Споживання на добу</span>
+                <span class="result-value">{{.Result.KWhPerDay}} кВт·год</span>
+            </div>
+            <div class="result-row">
+                <span>Споживання на місяць</span>
+                <span class="result-value">{{.Result.KWhPerMonth}} кВт·год</span>
+            </div>
+            <div class="result-row">
+                <span>Вартість на місяць</span>
+                <span class="result-value">{{.Result.CostPerMonth}} грн</span>
+            </div>
+            <div class="result-row">
+                <span>Вартість на рік</span>
+                <span class="result-value">{{.Result.CostPerYear}} грн</span>
+            </div>
+        </div>
+
+        <a href="/" class="btn">← Назад</a>
+    </div>
+</body>
+</html>

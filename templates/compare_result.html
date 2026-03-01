@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Порівняння — Калькулятор енергоспоживання</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a2332;
+            --accent: #10b981;
+            --accent2: #3b82f6;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .result-row:last-child { border-bottom: none; }
+        .result-value { color: var(--accent); font-weight: 600; }
+        .savings { color: var(--accent2); font-weight: 600; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-decoration: none;
+        }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Результат порівняння</h1>
+        <p class="subtitle">Економія при заміні приладу</p>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: var(--accent);">Вхідні дані</h3>
+            <div class="result-row">
+                <span>Старий прилад</span>
+                <span>{{.Input.PowerOld}} Вт</span>
+            </div>
+            <div class="result-row">
+                <span>Новий прилад</span>
+                <span>{{.Input.PowerNew}} Вт</span>
+            </div>
+            <div class="result-row">
+                <span>Годин на добу</span>
+                <span>{{.Input.HoursPerDay}}</span>
+            </div>
+            <div class="result-row">
+                <span>Тариф</span>
+                <span>{{.Input.Tariff}} грн/кВт·год</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top: 0; color: var(--accent);">Результати</h3>
+            <div class="result-row">
+                <span>Вартість старого (міс.)</span>
+                <span>{{.Result.OldCostPerMonth}} грн</span>
+            </div>
+            <div class="result-row">
+                <span>Вартість нового (міс.)</span>
+                <span>{{.Result.NewCostPerMonth}} грн</span>
+            </div>
+            <div class="result-row">
+                <span>Економія на місяць</span>
+                <span class="savings">{{.Result.SavingsPerMonth}} грн</span>
+            </div>
+            <div class="result-row">
+                <span>Економія на рік</span>
+                <span class="savings">{{.Result.SavingsPerYear}} грн</span>
+            </div>
+            {{if gt .PriceDiff 0.0}}
+            <div class="result-row">
+                <span>Окупність (міс.)</span>
+                <span class="result-value">{{.Result.PaybackMonths}}</span>
+            </div>
+            {{end}}
+        </div>
+
+        <a href="/" class="btn">← Назад</a>
+    </div>
+</body>
+</html>

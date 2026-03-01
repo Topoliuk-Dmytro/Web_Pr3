@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор енергоспоживання — Практична робота 3</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a2332;
+            --accent: #10b981;
+            --accent2: #3b82f6;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle { color: var(--muted); margin-bottom: 2rem; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .card h2 {
+            font-size: 1.15rem;
+            margin: 0 0 1rem 0;
+            color: var(--accent);
+        }
+        .card.compare h2 { color: var(--accent2); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.75rem;
+        }
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+        }
+        .field input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            background: rgba(0,0,0,0.2);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .field input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn.compare { background: var(--accent2); }
+        .hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+        footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+        .nav { margin-bottom: 1.5rem; }
+        .nav a { color: var(--accent); text-decoration: none; margin-right: 1rem; }
+        .nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор енергоспоживання</h1>
+        <p class="subtitle">Розрахунок вартості електроенергії та порівняння економії</p>
+
+        <div class="card">
+            <h2>Завдання 1 — Розрахунок енергоспоживання</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Обчисліть споживання електроенергії та вартість за потужністю приладу, часу роботи та тарифу.
+            </p>
+            <form action="/calculate" method="post">
+                <div class="grid">
+                    <div class="field">
+                        <label>Потужність, Вт</label>
+                        <input type="number" name="power" step="0.1" value="100" placeholder="100" required>
+                        <span class="hint">Наприклад: 60 (лампа), 2000 (чайник)</span>
+                    </div>
+                    <div class="field">
+                        <label>Годин на добу</label>
+                        <input type="number" name="hours" step="0.1" value="8" placeholder="8" required>
+                    </div>
+                    <div class="field">
+                        <label>Днів на місяць</label>
+                        <input type="number" name="days" step="1" value="30" placeholder="30">
+                    </div>
+                    <div class="field">
+                        <label>Тариф, грн/кВт·год</label>
+                        <input type="number" name="tariff" step="0.01" value="2.64" placeholder="2.64">
+                    </div>
+                </div>
+                <button type="submit" class="btn">Розрахувати</button>
+            </form>
+        </div>
+
+        <div class="card compare">
+            <h2>Завдання 2 — Порівняння економії</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Порівняйте вартість старого та нового приладу (наприклад, лампа розжарювання vs LED).
+            </p>
+            <form action="/compare" method="post">
+                <div class="grid">
+                    <div class="field">
+                        <label>Потужність старого, Вт</label>
+                        <input type="number" name="power_old" step="0.1" value="100" placeholder="100">
+                    </div>
+                    <div class="field">
+                        <label>Потужність нового, Вт</label>
+                        <input type="number" name="power_new" step="0.1" value="15" placeholder="15">
+                    </div>
+                    <div class="field">
+                        <label>Годин на добу</label>
+                        <input type="number" name="hours" step="0.1" value="5" placeholder="5">
+                    </div>
+                    <div class="field">
+                        <label>Днів на місяць</label>
+                        <input type="number" name="days" step="1" value="30" placeholder="30">
+                    </div>
+                    <div class="field">
+                        <label>Тариф, грн/кВт·год</label>
+                        <input type="number" name="tariff" step="0.01" value="2.64" placeholder="2.64">
+                    </div>
+                    <div class="field">
+                        <label>Різниця ціни, грн</label>
+                        <input type="number" name="price_diff" step="0.01" value="0" placeholder="Різниця ціни">
+                        <span class="hint">Для розрахунку окупності</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn compare">Порівняти</button>
+            </form>
+        </div>
+
+        <footer>Практична робота №3 — ПВЗ. Калькулятор енергоспоживання та вартості електроенергії.</footer>
+    </div>
+</body>
+</html>
